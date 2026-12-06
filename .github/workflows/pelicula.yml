@@ -15,7 +15,7 @@ jobs:
           pip install --quiet numpy scipy pillow playwright
           playwright install --with-deps chromium
           sudo apt-get install -y ffmpeg
-      - run: python skill/scripts/build.py ${{ inputs.film }} --out out/pelicula.mp4 --jobs 4
+      - run: mkdir -p out && python skill/scripts/build.py ${{ inputs.film }} --out "$GITHUB_WORKSPACE/out/pelicula.mp4" --jobs 4
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: pelicula, path: out/ }
