@@ -9,5 +9,5 @@ for i, sc in enumerate(P["scenes"]):
     f = f"{out}/{i+1:03d}.png"
     if os.path.exists(f): continue
     t = time.time()
-    img = pipe(prompt=f"{sc}, {STYLE}", num_inference_steps=4, guidance_scale=8.0, width=768, height=432, lcm_origin_steps=50, generator=torch.Generator("cpu").manual_seed(100 + i)).images[0]
+    img = pipe(prompt=f"{STYLE}, {sc}", num_inference_steps=4, guidance_scale=8.0, width=768, height=432, lcm_origin_steps=50, generator=torch.Generator("cpu").manual_seed(100 + i)).images[0]
     img.save(f); print("OK", f, round(time.time() - t), "s", flush=True)
