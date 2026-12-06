@@ -54,7 +54,7 @@ const horseAtGate=t=>t>=20;
 const hatchOpen=t=>ease(seg(t,26.5,27.8))*(1-ease(seg(t,30.6,31.4)));
 // Greek soldiers at the horse (shots 1) and who climb out (shot 5)
 const climb={y0:GB-420,y1:GB};
-function greek1(t){const p={x:820,y:standY(GB,S),s:S,face:-1,breath:t*2.1,look:-.5,brow:0,mouth:.2,blink:blinkAt(t,[2.2,8.4]),hands:{r:[88,-150]},showH:{r:true}};return p}
+function greek1(t){const p={x:1010,y:standY(GB,S),s:S,face:-1,breath:t*2.1,look:-.5,brow:0,mouth:.2,blink:blinkAt(t,[2.2,8.4]),hands:{r:[88,-150]},showH:{r:true}};return p}
 function greekWalkOff(t){const w=makeWalk({pts:[[1500,GB],[2250,GB]],t0:9.4,t1:13.0,steps:7,s:S}).at(t),p={x:w.c[0],y:standY(w.c[1],S),s:S,face:1,breath:t*2.1,brow:-.3,mouth:.1};return walkPose(p,w)}
 const walkT1=makeWalk({pts:[[2100,GB],[1180,GB]],t0:12.9,t1:16.4,steps:6,s:S}),walkT2=makeWalk({pts:[[2350,GB],[1360,GB]],t0:13.3,t1:16.8,steps:6,s:S});
 function trojan(w,t,face=-1){const q=w.at(t),p={x:q.c[0],y:standY(q.c[1],S),s:S,face,breath:t*2,look:-.4,lookY:-.3,brow:kf(t,[[12.9,0],[16.4,.9]]),wide:kf(t,[[12.9,0],[16.4,1.2]]),mouth:kf(t,[[12.9,.1],[16.4,.1]]),open:kf(t,[[12.9,0],[16,0],[16.6,.5]]),blink:blinkAt(t,[14.2])};return walkPose(p,q)}
