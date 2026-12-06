@@ -1,0 +1,58 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "bm_george",
+  "start": 0.0,
+  "end": 5.124,
+  "text": "For ten long years, the Greeks fought to break the walls of Troy, and failed."
+ },
+ {
+  "n": 1,
+  "beat": 1,
+  "voice": "bm_george",
+  "start": 6.074,
+  "end": 11.523,
+  "text": "So they built a giant wooden horse, hid soldiers inside it, and sailed away."
+ },
+ {
+  "n": 2,
+  "beat": 2,
+  "voice": "bm_george",
+  "start": 12.473,
+  "end": 15.877,
+  "text": "At dawn, the Trojans found the horse on the beach."
+ },
+ {
+  "n": 3,
+  "beat": 2,
+  "voice": "bm_george",
+  "start": 16.177,
+  "end": 18.81,
+  "text": "They believed it was a gift to the gods."
+ },
+ {
+  "n": 4,
+  "beat": 3,
+  "voice": "bm_george",
+  "start": 19.76,
+  "end": 23.945,
+  "text": "They dragged it through the city gates, and celebrated their victory."
+ },
+ {
+  "n": 5,
+  "beat": 4,
+  "voice": "bm_george",
+  "start": 24.895,
+  "end": 29.889,
+  "text": "But that night, while Troy slept, the soldiers crept out and opened the gates."
+ },
+ {
+  "n": 6,
+  "beat": 5,
+  "voice": "bm_george",
+  "start": 30.839,
+  "end": 34.611,
+  "text": "By morning, the city that could not be broken had fallen."
+ }
+]
