@@ -1,1 +1,9 @@
-{"scenes": ["the Trojan horse, a giant wooden horse standing before the walls of ancient Troy at dusk, Greek soldiers and Trojan crowd in the distance, wide shot"]}
+{
+ "style": "2D cartoon illustration, thick black outlines, flat warm colors with soft shading, expressive characters, storybook style, clean vector look, bright sunset palette, detailed background",
+ "scenes": [
+  "an ancient Greek warrior hero in a bronze crested helmet holding a spear, burning city walls and a wooden horse behind him, dramatic sky",
+  "a giant one-eyed cyclops angry inside a dark cave holding a tiny frightened man in his fist, sheep around, cartoon",
+  "a small wooden Greek ship at sea at sunset, a bearded man tied to the mast, rowers with wax in their ears, two singing bird-women sirens perched on rocks, music notes",
+  "an old poor bearded man in rags standing by a campfire outside a stone house with an old woman, a young man and a loyal gray dog, evening hills"
+ ]
+}
