@@ -65,8 +65,8 @@ function puller(i,t){const x0=HORSE_X(t)-420-i*170,q=pullers[i].at(t),mv=ramp(t,
 function crowdCheer(x,t){for(let i=0;i<5;i++){const cx=560-i*120,p={x:cx,y:standY(GB,S*.8),s:S*.8,face:1,breath:t*2+i,laugh:1,mouth:.8,brow:.5,blink:0,hands:{l:[-100,-190-Math.abs(Math.sin(t*5+i))*30],r:[100,-190-Math.abs(Math.sin(t*5+i+1))*30]},showH:{l:true,r:true}};actor(x,'c'+i,[TROJ_M,TROJ_W,GUEST_A,GUEST_B,TROJ_M][i],p,{z:1})}}
 // shot 5: soldier slides down a rope from the hatch, then three run to the gate (shots 5-6)
 const runPts=i=>[[HORSE_X(30)-60-i*70,GB],[480,GB]];
-const runW=[0,1,2].map(i=>makeWalk({pts:[[960-i*40,GB],[600-i*210,GB]],t0:28.9+i*.35,t1:31.9+i*.2,steps:9,s:S}));
-function soldier(i,t){const q=runW[i].at(t),down=kf(t,[[27.4,GB-110],[28.8,GB],[29,GB]]);const p={x:q.c[0],y:t<28.9&&i===0?standY(down,S):standY(q.c[1],S),s:S,face:-1,breath:t*2,brow:-.4,mouth:.2,blink:blinkAt(t,[28.2]),hands:t<28.9?{l:[-70,-60],r:[70,-60]}:undefined};if(t<28.9&&i===0)return Object.assign(p,{x:HORSE_X(t)-12,hands:{l:[-60,-120],r:[60,-120]}});return walkPose(p,q)}
+const runW=[0,1,2].map(i=>makeWalk({pts:[[960-i*120,GB],[600-i*210,GB]],t0:28.9+i*.7,t1:31.9+i*.2,steps:9,s:S}));
+function soldier(i,t){const q=runW[i].at(t),down=kf(t,[[27.2,GB-420],[27.9,GB-230],[28.8,GB],[29,GB]]);const p={x:q.c[0],y:t<28.9&&i===0?standY(down,S):standY(q.c[1],S),s:S,face:-1,breath:t*2,brow:-.4,mouth:.2,blink:blinkAt(t,[28.2]),hands:t<28.9?{l:[-70,-60],r:[70,-60]}:undefined};if(t<28.9&&i===0)return Object.assign(p,{x:HORSE_X(t)-12,hands:{l:[-60,-120],r:[60,-120]}});return walkPose(p,q)}
 // ---------------- film ----------------
 const CUTS=[0,180,375,525,600,750,930,1110];
 FILM={dur:37,cuts:CUTS,fadeIn:.6,fadeOut:.9,
@@ -90,7 +90,7 @@ FILM={dur:37,cuts:CUTS,fadeIn:.6,fadeOut:.9,
   if(t<12.5&&sh<=1){const a=greek1(t),b=greekWalkOff(t);actor(x,'g1',GREEK,a,cam,'rgba(255,196,150,1)',1);helmet(x,a);spear(x,a.x+88*S,a.y-150*S,560,S);if(t>9.4){actor(x,'g2',GREEK,b,cam,'rgba(255,196,150,1)',1);helmet(x,b)}}
   if(t>=12.6&&t<20.2){const a=trojan(walkT1,t),b=trojan(walkT2,t);actor(x,'t1',TROJ_M,a,cam,'rgba(255,214,170,1)',-1);actor(x,'t2',TROJ_W,b,cam,'rgba(255,214,170,1)',-1)}
   if(t>=20&&t<25.4){for(let i=0;i<3;i++){const p=puller(i,t);actor(x,'p'+i,[TROJ_M,GUEST_B,TROJ_W][i],p,cam,'rgba(255,200,150,1)',-1);x.strokeStyle='#C8A878';x.lineWidth=5;x.beginPath();x.moveTo(p.x-60*S,p.y+120*S);x.quadraticCurveTo((p.x+hxx)/2,GB-60,hxx+260*.62,GB-300*.62);x.stroke()}crowdCheer(x,t)}
-  if(t>=27&&t<35.5){for(let i=0;i<3;i++){const p=soldier(i,t);if(i===0||t>28.9){actor(x,'s'+i,GREEK,p,cam,'rgba(255,170,110,1)',-1);helmet(x,p,i?'#8A2C2C':'#B8452E')}}
+  if(t>=27&&t<35.5){for(let i=0;i<3;i++){const p=soldier(i,t);if(i===0||t>28.9){const emerge=i===0&&t<28.9;if(emerge){x.save();x.beginPath();x.rect(-600,GB-142,W+1200,600);x.clip()}actor(x,'s'+i,GREEK,p,cam,'rgba(255,170,110,1)',-1);helmet(x,p,i?'#8A2C2C':'#B8452E');if(emerge)x.restore()}}
    if(t>27.2&&t<28.9){const p=soldier(0,t);x.strokeStyle='#C8A878';x.lineWidth=5;x.beginPath();x.moveTo(HORSE_X(t)-12,GB-250*.62);x.lineTo(HORSE_X(t)-12,p.y+120*S);x.stroke()}}
   // lights
   const f=layer('fg',cam);if(mode==='night'||mode==='fire'){const g=f.createRadialGradient(480,640,40,480,640,900);g.addColorStop(0,mode==='fire'?'rgba(255,150,60,.28)':'rgba(120,140,255,.10)');g.addColorStop(1,'rgba(0,0,0,0)');f.fillStyle=g;f.fillRect(-400,-300,2800,1600)}
